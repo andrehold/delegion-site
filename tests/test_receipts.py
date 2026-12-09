@@ -1,14 +1,14 @@
 import re
 import unittest
 
-from helpers import contrast, count, css, section_text
+from helpers import contrast, count, css, css_vars, section_text
 
 
 class ReceiptTests(unittest.TestCase):
     def test_text(self):
         t = section_text("return")
         for s in ["You pay for what a change needs.", "Each request leaves an itemised receipt", "sample data", "#14", "#17", "#18",
-                  "$0.30", "$0.89", "$0.44", "Total · 1 rounds", "Total · 3 rounds", "Total · 2 rounds"]:
+                  "$0.30", "$0.89", "$0.44", "Total · 1 round", "Total · 3 rounds", "Total · 2 rounds"]:
             assert s in t, s
         assert t.count("not needed") == 2
         assert t.count("How was this priced?") == 3
@@ -16,11 +16,18 @@ class ReceiptTests(unittest.TestCase):
     def test_markup(self):
         assert count("details") == 3 and count("summary") == 3
         assert count("script") == 0 and count("h3") == 7
+        html = open("index.html", encoding="utf-8").read()
+        assert html.count('class="dot"') == 5 and html.count('class="changes"') == 1
+        t = section_text("return").lower()
+        assert "http" not in t
+        for w in ["replace a", "replace people", "fewer people"]:
+            assert w not in t, w
 
     def test_css(self):
         c = css()
-        for s in [".receipts", ".chip-opus", "min-height: 44px"]:
+        for s in [".receipts", ".chip-opus"]:
             assert s in c, s
+        assert re.search(r"summary\s*\{[^}]*min-height:\s*44px", c)
         for cls, v in [("rc-low", "--p-muted"), ("rc-medium", "--p-changes"), ("rc-high", "--p-human")]:
             assert re.search(r"\." + cls + r"\s*\{[^}]*var\(" + v + r"\)", c), cls
         assert re.search(r"\.chip-opus\s*\{[^}]*var\(--brand-ink\)", c)
@@ -28,4 +35,4 @@ class ReceiptTests(unittest.TestCase):
         assert not re.search(r"#[0-9a-fA-F]{3,6}\b", rules.replace("#0b1120", ""))
 
     def test_faint_contrast(self):
-        assert contrast("#7a858d", "#0b1120") >= 4.5
+        assert contrast(css_vars()["--p-faint"], "#0b1120") >= 4.5
