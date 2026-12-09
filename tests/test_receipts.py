@@ -8,7 +8,7 @@ class ReceiptTests(unittest.TestCase):
     def test_text(self):
         t = section_text("return")
         for s in ["You pay for what a change needs.", "Each request leaves an itemised receipt", "sample data", "#14", "#17", "#18",
-                  "$0.30", "$0.89", "$0.44", "Total · 1 round", "Total · 3 rounds", "Total · 2 rounds"]:
+                  "About $0.30", "About $0.90", "About $0.50", "Total · 1 round", "Total · 3 rounds", "Total · 2 rounds"]:
             assert s in t, s
         assert t.count("not needed") == 2
         assert t.count("How was this priced?") == 3
