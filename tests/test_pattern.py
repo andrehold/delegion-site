@@ -8,6 +8,7 @@ class TestPattern(unittest.TestCase):
         t = section_text("pattern").lower()
         for s in ["mandate", "rules fixed", "logged", "signs off"]:
             assert s in t
+        assert t.index("mandate") < t.index("rules fixed") < t.index("logged") < t.index("signs off")
 
     def test_beyond_code(self):
         t = section_text("pattern").lower()
