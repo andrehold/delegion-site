@@ -120,8 +120,8 @@ section#how.row { padding-top: 4.5rem; }
 .rc-total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; padding-top: 1rem; border-top: 1px dashed var(--line); color: var(--muted); }
 .rc-total strong { font-family: var(--mono); font-size: 2rem; font-weight: 600; color: var(--ink); }
 .rc-why summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--brand); }
-.rc-why summary::before { content: "+"; margin-right: .5rem; font-family: var(--mono); }
-.rc-why[open] summary::before { content: "−"; }
+.rc-cue::before { content: "+"; margin-right: .5rem; font-family: var(--mono); }
+.rc-why[open] .rc-cue::before { content: "−"; }
 .rc-why ol { margin: 0; padding-left: 1.25rem; color: var(--muted); font-size: .875rem; }
 .rc-why li { margin-bottom: .75rem; }
 .rc-why strong { display: block; color: var(--ink); }
