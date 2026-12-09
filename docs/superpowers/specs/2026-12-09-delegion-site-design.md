@@ -32,7 +32,7 @@ Managers with some AI knowledge: founders, CEOs and CTOs of scale-ups and mid-si
 - Developer material: install steps, config, commands. The plugin README covers that.
 - Blog, case-study pages, a German version, a CMS, analytics, a newsletter, a contact form.
 - Live numbers. Figures are frozen with an "as of" date.
-- Deployment. Hosting on delegion.ai (Cloudflare Pages suggested) is a separate later step.
+- Deployment. Hosting on delegion.de (Cloudflare free tier, the domain's nameservers pointed to Cloudflare) is a separate later step.
 
 ## Anti-goals (a failure even if it works)
 
