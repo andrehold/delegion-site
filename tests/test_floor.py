@@ -25,17 +25,30 @@ class Floor(unittest.TestCase):
         self.assertIn("@keyframes", c)
         self.assertRegex(c, r"prefers-reduced-motion: reduce\) \{ \.floor[^}]*animation: none")
 
+    def _on(self, cls, t):
+        """Opacity of keyframes f-<cls> at t percent of the loop."""
+        body = re.search(r"@keyframes f-%s \{(.*)\}\n" % cls[1], css()).group(1).split("\n")[0]
+        for sel, op in re.findall(r"([\d., %]+)\{ opacity: (\d); \}", body):
+            pts = [float(p.strip(" %")) for p in sel.split(",")]
+            if len(pts) == 2 and pts[0] <= t <= pts[1]:
+                return op == "1"
+        self.fail((cls, t))
+
     def test_two_working_per_phase(self):
         h = (ROOT / "index.html").read_text()
         on = {k: h.count('class="on %s"' % k) for k in ("wa", "wb", "wc", "wd", "we")}
-        # windows: a 0-50, b 0-25, c 25-50+75-100, d 50-75, e 75-100
-        self.assertEqual((on["wa"] + on["wb"], on["wa"] + on["wc"], on["wd"], on["we"] + on["wc"]), (2, 2, 2, 2))
+        for t in (0, 12, 24.9, 25, 37, 49.9, 50, 62, 74.9, 75, 87, 100):
+            self.assertEqual(sum(n for k, n in on.items() if self._on(k, t)), 2, t)
+
+    def test_still_frame(self):
+        c = css()
+        m = re.search(r"prefers-reduced-motion: reduce\) \{ \.floor \*.*", c)
+        self.assertIn(".floor .wb, .floor .wc { opacity: 1; }", m.group(0))
+        self.assertIn("i:nth-child(2) { background: var(--p-live); }", m.group(0))
 
     def test_only_vars(self):
         for sel, body in re.findall(r"(\.floor[^{]*)\{([^}]*)\}", css()):
-            if "rgba" in body and "box-shadow" not in body and "border:" not in body:
-                self.fail(sel)
-            self.assertNotRegex(body.replace("rgba(91,140,255,.35)", ""), r"#[0-9a-fA-F]{3,6}\b", sel)
+            self.assertNotRegex(body, r"rgba?\(|#[0-9a-fA-F]{3,6}\b", sel)
 
     def test_contrast(self):
         v = css_vars()
