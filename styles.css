@@ -43,7 +43,7 @@ main { padding: 0 2.5rem; max-width: 75rem; margin: 0 auto; }
 section { padding: 5rem 0 0; }
 section#top { padding-top: 4.5rem; display: grid; align-items: center; gap: 2.5rem 3rem; }
 .hero-copy { display: flex; flex-direction: column; gap: 1.75rem; min-width: 0; }
-@media (min-width: 56rem) { section#top { grid-template-columns: minmax(0, 1fr) 28rem; } }
+@media (min-width: 56rem) { section#top { grid-template-columns: minmax(0, 1fr) 28rem; } .floor-wrap { grid-column: 2; grid-row: 1 / span 2; } .log { grid-column: 1; align-self: start; } }
 section#top p { margin: 0; }
 footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; padding: 1.5rem max(2.5rem, calc((100% - 70rem) / 2)); color: var(--muted); font-size: .875rem; }
 footer a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 1rem; }
@@ -176,12 +176,13 @@ section#top .floor .floor-sn { margin-bottom: .375rem; }
 /* still frame: Build stage, Spec writer and Builder working */
 @media (prefers-reduced-motion: reduce) { .floor *, .floor-as .on { animation: none !important; } .floor .wb, .floor .wc { opacity: 1; } .floor-jobs li:nth-child(1) i:nth-child(2) { background: var(--p-live); } }
 .log { margin-top: .75rem; padding: .75rem 1rem; background: var(--p-panel); border: 1px solid var(--p-line); border-radius: 14px; font-family: var(--mono); font-size: .75rem; }
-.log-label { color: var(--p-muted); margin-bottom: .5rem !important; }
+section#top .log-label { color: var(--p-muted); margin-bottom: .5rem; }
+.log-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .log ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; min-height: 7.5rem; }
 .log-line { color: var(--p-ink); overflow: hidden; overflow-wrap: break-word; padding: .125rem 0; }
 .log-time { color: var(--p-faint); }
-.log-sent { color: var(--p-changes); }
 /* same 24s cycle and 25% steps as the Floor; Intake and Spec writer are its first step, so they show from 0 */
+.log-r { color: var(--p-changes); }
 .log-b { animation: l-1 24s infinite; } .log-r { animation: l-2 24s infinite; } .log-a { animation: l-3 24s infinite; }
 @keyframes l-1 { 0%, 24.9% { max-height: 0; opacity: 0; padding: 0; } 25%, 100% { max-height: 3rem; opacity: 1; } }
 @keyframes l-2 { 0%, 49.9% { max-height: 0; opacity: 0; padding: 0; } 50%, 100% { max-height: 3rem; opacity: 1; } }
