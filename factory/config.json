@@ -1,0 +1,9 @@
+{
+  "factory_version": "0.1.0",
+  "base_branch": "main",
+  "concurrency": 1,
+  "protected_paths": [
+    "checks/*",
+    "tests/*"
+  ]
+}
