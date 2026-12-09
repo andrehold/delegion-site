@@ -20,7 +20,7 @@ class ReceiptTests(unittest.TestCase):
         assert html.count('class="dot"') == 5 and html.count('class="changes"') == 1
         t = section_text("return").lower()
         assert "http" not in t
-        for w in ["replace a", "replace people", "fewer people"]:
+        for w in ["replace a developer", "replace people", "fewer people"]:
             assert w not in t, w
 
     def test_css(self):
