@@ -101,7 +101,7 @@ Nav: logo · How it works · Downside protection · The return · About · **Get
 - Agents write; scripts decide. No agent merges its own work or edits the checks it is judged by.
 - Only trusted people can file work; requests from outsiders are refused.
 - Hard calls go to a person, like Toyota's andon cord.
-- Numbers: reviewers sent **57%** of changes back at least once; **78%** (61 of 78) merged on the line's own approval, the rest signed off by a person; every request is risk-rated at intake (11 high, 47 medium, 24 low).
+- Numbers: reviewers sent **about 60%** of changes back at least once; **about 80%** (61 of 78) merged on the line's own approval, the rest signed off by a person; every request is risk-rated at intake (11 high, 47 medium, 24 low).
 
 ### 4. The return (`#return`)
 - **Under $0.50** per shipped change (about $30 of subscription over the period, across 78 changes).
@@ -137,7 +137,7 @@ Job records (`factory/jobs/*/job.json` and `decision.md`) in two private project
 - Rounds: 35 jobs needed one round, 47 needed two or more.
 - Duration of merged jobs: median 18 min, quartiles 9 and 38 min.
 - Intake risk: 11 high, 47 medium, 24 low.
-- Cost: the owner runs it on a $20/month subscription. API-equivalent cost exists for only 12 jobs, so it isn't published.
+- Cost: the owner runs it on a $20/month subscription. Per change it is published only as "Under $1 per shipped change" (subscription ÷ merged changes, about $0.38). API-equivalent cost exists for only 12 jobs, so it isn't published.
 
 Any number on the page that isn't in this list goes to a person.
 
