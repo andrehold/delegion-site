@@ -59,3 +59,9 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; margin-r
 .dot { display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem; border-radius: 50%; background: var(--p-live); }
 .changes { color: var(--p-changes); }
 .board-caption { font-family: var(--mono); font-size: .8rem; }
+.stats { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; }
+.stat strong { display: block; font-family: var(--mono); font-size: 2.25rem; color: var(--ink); }
+.stat p { margin: .25rem 0 0; }
+.capacity { color: var(--ink); }
+.track { font-family: var(--mono); }
+.track strong { color: var(--ink); }
