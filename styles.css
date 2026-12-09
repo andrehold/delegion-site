@@ -46,3 +46,9 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; margin-r
 .record { list-style: none; margin: 1.5rem 0 0; padding: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; border-top: 1px solid var(--line); }
 .record strong { display: block; font-family: var(--mono); font-size: 2rem; color: var(--ink); }
 .record span { color: var(--muted); }
+.stats { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; }
+.stat strong { display: block; font-family: var(--mono); font-size: 2.25rem; color: var(--ink); }
+.stat p { margin: .25rem 0 0; }
+.capacity { color: var(--ink); }
+.track { font-family: var(--mono); }
+.track strong { color: var(--ink); }
