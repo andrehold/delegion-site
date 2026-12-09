@@ -38,3 +38,11 @@ footer { padding: 1rem max(1.25rem, calc((100% - 72rem) / 2)); }
 section { padding: 1rem 0; }
 footer { border-top: 1px solid var(--line); color: var(--muted); }
 footer a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 1rem; }
+.eyebrow { font-family: var(--mono); text-transform: uppercase; font-size: .8rem; letter-spacing: .1em; color: var(--muted); }
+.brand { color: var(--brand); }
+.thesis { color: var(--ink); border-left: 2px solid var(--brand); padding-left: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.actions a { display: inline-flex; align-items: center; min-height: 44px; }
+.record { list-style: none; margin: 1.5rem 0 0; padding: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; border-top: 1px solid var(--line); }
+.record strong { display: block; font-family: var(--mono); font-size: 2rem; color: var(--ink); }
+.record span { color: var(--muted); }
