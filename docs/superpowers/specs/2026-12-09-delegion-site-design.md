@@ -137,7 +137,7 @@ Job records (`factory/jobs/*/job.json` and `decision.md`) in two private project
 - Rounds: 35 jobs needed one round, 47 needed two or more.
 - Duration of merged jobs: median 18 min, quartiles 9 and 38 min.
 - Intake risk: 11 high, 47 medium, 24 low.
-- Cost: the owner runs it on a $20/month subscription. API-equivalent cost exists for only 12 jobs, so it isn't published.
+- Cost: the owner runs it on a $20/month subscription. Per change it is published only as "Under $1 per shipped change" (subscription ÷ merged changes, about $0.38). API-equivalent cost exists for only 12 jobs, so it isn't published.
 
 Any number on the page that isn't in this list goes to a person.
 
