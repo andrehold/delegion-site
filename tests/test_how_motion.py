@@ -20,6 +20,15 @@ class HowMotion(unittest.TestCase):
         self.assertRegex(c, r"prefers-reduced-motion: reduce\)\s*\{\s*\.runner\s*\{\s*display:\s*none")
         self.assertNotIn("http", c)
 
+    def test_meta_spans_animate_and_phone_hides_runner(self):
+        c = css()
+        for n in ("new", "spec", "build", "rework", "ok", "done"):
+            self.assertIn(".m-%s { animation-name: m-%s; }" % (n, n), c)
+            self.assertIn("@keyframes m-%s" % n, c)
+        self.assertNotRegex(c, r"\.runner-meta span \{[^}]*animation:")
+        self.assertRegex(c, r"reduce\) \{[^@]*padding-bottom: 0")
+        self.assertRegex(c, r"max-width: 40rem\) \{[^@]*\.runner \{ display: none")
+
 
 if __name__ == "__main__":
     unittest.main()
