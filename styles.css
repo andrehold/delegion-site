@@ -1,0 +1,39 @@
+:root {
+  --ground: #070b14; --ink: #eef2ff; --muted: #a3acc2; --line: rgba(238,242,255,.12);
+  --brand: #5b8cff; --brand-ink: #070b14;
+  --p-ground: #05090b; --p-panel: #0b1115; --p-line: rgba(250,250,255,.08);
+  --p-ink: #f3f5f7; --p-muted: #9aa3ab; --p-faint: #7a858d;
+  --p-live: #c8ff00; --p-changes: #ffb547; --p-human: #ff8a7e;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url(fonts/plus-jakarta-sans-latin.woff2) format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url(fonts/jetbrains-mono-latin.woff2) format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1rem/1.6 var(--sans); overflow-wrap: break-word; }
+h1, h2 { line-height: 1.2; font-weight: 700; }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
+a { color: var(--brand); }
+p { color: var(--muted); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 0; padding: .5rem 1rem; background: var(--brand); color: var(--brand-ink); }
+.skip:focus { left: 0; z-index: 10; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+nav a { text-decoration: none; }
+.logo { display: flex; align-items: center; gap: .5rem; margin-right: auto; font-weight: 700; color: var(--ink); }
+.button { padding: .5rem 1rem; border-radius: 6px; background: var(--brand); color: var(--brand-ink); font-weight: 600; }
+main, footer { padding: 1rem 1.25rem; max-width: 72rem; margin: 0 auto; }
+section { padding: 1rem 0; }
+footer { border-top: 1px solid var(--line); color: var(--muted); }
+footer a { margin-right: 1rem; }
