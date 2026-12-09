@@ -1,4 +1,3 @@
-import re
 import unittest
 
 from helpers import ROOT, css
