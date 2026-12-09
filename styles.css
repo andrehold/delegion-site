@@ -46,3 +46,16 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; margin-r
 .record { list-style: none; margin: 1.5rem 0 0; padding: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; border-top: 1px solid var(--line); }
 .record strong { display: block; font-family: var(--mono); font-size: 2rem; color: var(--ink); }
 .record span { color: var(--muted); }
+.board-scroll { overflow-x: auto; background: var(--p-ground); border: 1px solid var(--p-line); border-radius: 8px; padding: 1rem; }
+.board { display: grid; grid-template-columns: repeat(7, minmax(11rem, 1fr)); gap: .75rem; min-width: 77rem; font-family: var(--mono); }
+.col { background: var(--p-panel); border: 1px solid var(--p-line); border-radius: 6px; padding: .75rem; }
+.col.human { border-color: var(--p-human); }
+.col h3 { margin: 0 0 .75rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--p-muted); }
+.card { border: 1px solid var(--p-line); border-radius: 4px; padding: .5rem; margin-bottom: .5rem; }
+.card p { margin: 0; font-size: .8rem; }
+.card .title { color: var(--p-ink); }
+.card .meta { color: var(--p-muted); margin-top: .25rem; }
+.num { color: var(--p-muted); }
+.dot { display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem; border-radius: 50%; background: var(--p-live); }
+.changes { color: var(--p-changes); }
+.board-caption { font-family: var(--mono); font-size: .8rem; }
