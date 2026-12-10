@@ -101,7 +101,7 @@ Nav: logo · How it works · Downside protection · The return · About · **Get
 - Agents write; scripts decide. No agent merges its own work or edits the checks it is judged by.
 - Only trusted people can file work; requests from outsiders are refused.
 - Hard calls go to a person, like Toyota's andon cord.
-- Numbers: reviewers sent **about 60%** of changes back at least once; **about 80%** (61 of 78) merged on the line's own approval, the rest signed off by a person; every request is risk-rated at intake (11 high, 47 medium, 24 low).
+- Numbers: reviewers sent **about 55%** (43 of 78) of merged changes back at least once; **about half** (40 of 78) merged without needing a person, and for the rest the line stopped and asked; every request is risk-rated at intake (11 high, 47 medium, 24 low).
 
 ### 4. The return (`#return`)
 - **Under $0.50** per shipped change (about $30 of subscription over the period, across 78 changes).
@@ -133,7 +133,8 @@ Nav: logo · How it works · Downside protection · The return · About · **Get
 
 Job records (`factory/jobs/*/job.json` and `decision.md`) in two private projects, jobs started 24 Oct – 8 Dec 2026:
 - 82 jobs: 78 merged, 1 rejected, 3 in progress (1 needs-human, 1 approve, 1 build).
-- Final approver verdict on merged jobs: 61 APPROVE, 17 ESCALATE (a person then merged).
+- Merged jobs where a reviewer asked for changes at least once: 43 of 78.
+- Merged jobs where the line never stopped for a person: 40 of 78. The other 38 have a "needs a human" comment on the pull request. (Recounted 2026-12-10. The approver's final verdict, 61 APPROVE and 17 ESCALATE, isn't a measure of this: 21 of the 61 had stopped for a person earlier.)
 - Rounds: 35 jobs needed one round, 47 needed two or more.
 - Duration of merged jobs: median 18 min, quartiles 9 and 38 min.
 - Intake risk: 11 high, 47 medium, 24 low.
