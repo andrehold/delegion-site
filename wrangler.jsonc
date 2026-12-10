@@ -1,0 +1,11 @@
+{
+  "name": "delegion-site",
+  "compatibility_date": "2026-12-01",
+  // Without these two, a deploy can switch the public workers.dev addresses back on.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Cloudflare's branch builds run `wrangler preview`, which fails without this block.
+  "previews": {},
+  // .assetsignore decides which files of the repo are served.
+  "assets": { "directory": "." }
+}
