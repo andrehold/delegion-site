@@ -1,0 +1,6 @@
+# Allowlist: only the site itself is served, never docs, tests or factory files.
+/*
+!/*.html
+!/*.css
+!/favicon.svg
+!/fonts
