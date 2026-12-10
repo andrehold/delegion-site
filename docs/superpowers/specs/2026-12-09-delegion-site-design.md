@@ -111,7 +111,7 @@ Nav: logo · How it works · Downside protection · The return · About · **Get
 - Vocabulary: mandate, track record, downside protection, return per change, rules fixed in advance. Never name the owner's industry.
 
 ### 5. The pattern beyond code (`#pattern`)
-- The pattern: a narrow mandate per agent · rules fixed before the work starts · every decision logged · a person signs off before anything goes live.
+- The pattern: a narrow mandate per agent · rules fixed before the work starts · every decision logged · a person signs off the hard calls.
 - The owner has applied it beyond software delivery: deciding which models go live, monitoring, testing, reporting and controlling. Describe this domain-neutrally.
 - Close on the thesis: a lean team with leverage.
 
