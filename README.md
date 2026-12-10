@@ -2,7 +2,7 @@
 
 The website of **Delegion**, an autonomous software team: a line of eight AI agents that takes a request from a GitHub issue to reviewed, merged code, and asks a person only when the call is theirs to make.
 
-This site is built by Delegion itself. Every section started as an issue in this repo; the specs, reviews and merged pull requests are all here.
+This site is built by Delegion itself. Every section started as an issue in this repo; the issues, design docs and merged pull requests are all here.
 
 - Design: [docs/superpowers/specs/2026-12-09-delegion-site-design.md](docs/superpowers/specs/2026-12-09-delegion-site-design.md)
 - Plan and issue breakdown: [docs/superpowers/plans/2026-12-09-delegion-site.md](docs/superpowers/plans/2026-12-09-delegion-site.md)
