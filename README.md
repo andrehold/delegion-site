@@ -11,6 +11,8 @@ This site is built by Delegion itself. Every section started as an issue in this
 
 A static site with no build step: `index.html`, `styles.css`, self-hosted fonts in `fonts/` (SIL Open Font License, texts alongside), `impressum.html` and `datenschutz.html`. Nothing is loaded from other hosts.
 
+Three articles, the "Field notes", are being added next to it: `governance.html`, `tokenmaxxing.html` and `agentic-process.html` ([design](docs/superpowers/specs/2026-12-10-field-notes-design.md), [plan](docs/superpowers/plans/2026-12-10-field-notes.md)).
+
 ## Checks
 
 ```
