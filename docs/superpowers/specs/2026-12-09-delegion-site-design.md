@@ -137,7 +137,7 @@ Job records (`factory/jobs/*/job.json` and `decision.md`) in two private project
 - Rounds: 35 jobs needed one round, 47 needed two or more.
 - Duration of merged jobs: median 18 min, quartiles 9 and 38 min.
 - Intake risk: 11 high, 47 medium, 24 low.
-- Cost: the owner runs it on a $20/month subscription. Per change it is published only as "Under $1 per shipped change" (subscription ÷ merged changes, about $0.38). API-equivalent cost exists for only 12 jobs, so it isn't published.
+- Cost: the owner runs it on a $20/month subscription. Per change it is published only as "Under $1 per shipped change" (subscription ÷ merged changes, about $0.38). The receipts and the calculator show API-price estimates instead, from rounded averages of the first 12 factory jobs. Tokens in k: Intake 75, Spec 55, Approval 125 (once each); Build 135, Code review 60, UI review 70, Security review 70 (per round; UI and security only when on). The security reviewer is assumed equal to the UI reviewer. Tokens = 255 + rounds x (195 + 70 if UI + 70 if security); cost = $0.10 + $0.20 x rounds. Example receipts: #14 ~520k tokens, ~$0.30; #17 ~1.1M tokens, ~$0.70; #18 ~930k tokens, ~$0.50. "Under $1" is subscription cost divided by changes, a different basis from these estimates.
 
 Any number on the page that isn't in this list goes to a person.
 
