@@ -21,8 +21,6 @@ python3 checks/site_checks.py . && python3 -m unittest discover -s tests
 
 `checks/site_checks.py` checks that the HTML is well-formed, that nothing is fetched from another host, that every in-page link and local link resolves, and that the site stays under 300 KB. `tests/` pins each section's copy and numbers. Both are protected: a factory job can add tests but can't change the ones that judge it.
 
-## Before launch
+## Hosting
 
-- [ ] `grep -n '\[' *.html` finds no placeholders (`[EMAIL]`, `[LINKEDIN URL]`, `[N]`, legal text)
-- [ ] Impressum and Datenschutz text supplied by the owner
-- [ ] Footer "built by Delegion" numbers filled in
+Every merge to `main` goes live on [delegion.de](https://delegion.de), served by Cloudflare Workers (`wrangler.jsonc`). `.assetsignore` lists the files that are published.

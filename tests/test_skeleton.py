@@ -1,6 +1,6 @@
 import unittest
 
-from helpers import ids, links, css, css_vars, contrast, count, visible_text
+from helpers import ROOT, ids, links, css, css_vars, contrast, count, visible_text
 
 
 class Skeleton(unittest.TestCase):
@@ -42,9 +42,17 @@ class Skeleton(unittest.TestCase):
     def test_one_h1(self):
         assert count("h1") <= 1
 
-    def test_legal_placeholders(self):
-        assert "[IMPRESSUM TEXT" in visible_text("impressum.html")
-        assert "[DATENSCHUTZ TEXT" in visible_text("datenschutz.html")
+    def test_no_placeholders(self):
+        # Every merge to main goes live, so no page may carry a [PLACEHOLDER] or generator sample data.
+        for page in ROOT.glob("*.html"):
+            text = visible_text(page.name)
+            for sample in ("[", "Muster", "Beispielfirma"):
+                assert sample not in text, f"{page.name}: {sample}"
+
+    def test_legal_pages(self):
+        for page in ("impressum.html", "datenschutz.html"):
+            for s in ("André Holdschick", "Kreuzstraße 13", "04103 Leipzig", "andre@delegion.de"):
+                assert s in visible_text(page)
         assert ("impressum.html", "Impressum") in links()
         assert ("datenschutz.html", "Datenschutz") in links()
 

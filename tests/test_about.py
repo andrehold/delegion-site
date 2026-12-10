@@ -9,10 +9,9 @@ class TestAbout(unittest.TestCase):
         for s in ["André Holdschick", "Head of Data Science", "€320k", "five"]:
             assert s in t
 
-    def test_contact_placeholders(self):
-        ls = links()
-        assert any(h.startswith("mailto:") and "[EMAIL]" in t for h, t in ls)
-        assert any(h.startswith("https://www.linkedin.com/") and "[LINKEDIN URL]" in t for h, t in ls)
+    def test_contact_links(self):
+        assert ("mailto:andre@delegion.de", "andre@delegion.de") in links()
+        assert ("https://www.linkedin.com/in/andre-holdschick-7981a915/", "LinkedIn") in links()
 
     def test_no_form(self):
         assert count("form") == 0
