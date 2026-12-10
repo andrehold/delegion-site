@@ -30,7 +30,7 @@ Managers with some AI knowledge: founders, CEOs and CTOs of scale-ups and mid-si
 ## Non-goals (v1)
 
 - Developer material: install steps, config, commands. The plugin README covers that.
-- Blog, case-study pages, a German version, a CMS, analytics, a newsletter, a contact form.
+- Blog (three articles were added later, see `2026-12-10-field-notes-design.md`), case-study pages, a German version, a CMS, analytics, a newsletter, a contact form.
 - Live numbers. Figures are frozen with an "as of" date.
 - Deployment. Hosting on delegion.de (Cloudflare free tier, the domain's nameservers pointed to Cloudflare) is a separate later step.
 
@@ -138,6 +138,18 @@ Job records (`factory/jobs/*/job.json` and `decision.md`) in two private project
 - Duration of merged jobs: median 18 min, quartiles 9 and 38 min.
 - Intake risk: 11 high, 47 medium, 24 low.
 - Cost: the owner runs it on a $20/month subscription. Per change it is published only as "Under $1 per shipped change" (subscription ÷ merged changes, about $0.38). The receipts and the calculator show API-price estimates instead, from rounded averages of the first 12 factory jobs. Tokens in k: Intake 75, Spec 55, Approval 125 (once each); Build 135, Code review 60, UI review 70, Security review 70 (per round; UI and security only when on). The security reviewer is assumed equal to the UI reviewer. Tokens = 255 + rounds x (195 + 70 if UI + 70 if security); cost = $0.10 + $0.20 x rounds. Example receipts: #14 ~520k tokens, ~$0.30; #17 ~1.1M tokens, ~$0.70; #18 ~930k tokens, ~$0.50. "Under $1" is subscription cost divided by changes, a different basis from these estimates.
+
+This site's own job records, the 12 changes Delegion made on 9 Dec 2026 (pull requests 8–14, 16, 23–25 and 27):
+
+| Figure | Value |
+|---|---|
+| Sent back by a reviewer at least once | 8 of 12 |
+| Failed an automatic check | 0 of 12 |
+| Stopped for a person at least once | 8 of 12 |
+| … because of a written "Always escalate" rule | 7 of 12 |
+| Merged with no person involved | 4 of 12 |
+| Cost per change, API-price estimate | $0.28 to $1.05, median $0.57 |
+| Average cost by rounds needed (1 / 2 / 3 / 4) | $0.32 / $0.47 / $0.70 / $0.93 (2, 4, 4 and 2 changes) |
 
 Any number on the page that isn't in this list goes to a person.
 

@@ -6,7 +6,9 @@ Edits to this file are protected like `config.json`: a job can't change what
 judges it.
 
 The design doc is the authority for this site:
-`docs/superpowers/specs/2026-12-09-delegion-site-design.md`. The issue
+`docs/superpowers/specs/2026-12-09-delegion-site-design.md`. For the three
+articles it is `docs/superpowers/specs/2026-12-10-field-notes-design.md`, with
+the mock beside it. The issue
 breakdown, with each issue's exact copy and tests, is in
 `docs/superpowers/plans/2026-12-09-delegion-site.md`.
 
@@ -17,7 +19,11 @@ self-hosted fonts in `fonts/`, `impressum.html` and `datenschutz.html`. A
 static site with no build step and no framework. Each issue fills one section
 of `index.html`.
 
-Out of scope: a blog, case-study pages, a German version, analytics, forms,
+Three articles ("Field notes") sit next to it: `governance.html`,
+`tokenmaxxing.html` and `agentic-process.html`. Each fills one fixed structure,
+with a strong visual in every part.
+
+Out of scope: a blog index or any other article, case-study pages, a German version, analytics, forms,
 JavaScript frameworks, deployment, and anything outside the design doc.
 
 ## Risk
@@ -54,7 +60,8 @@ no hype.
   JetBrains Mono (400–600) for numbers, labels and the board. Self-hosted,
   `font-display: swap`, system fallbacks.
 - Section ids are fixed: `top`, `how`, `control`, `return`, `pattern`,
-  `about`, `contact`. One `<h1>` on the page, in `#top`.
+  `about`, `contact`. One `<h1>` on the page, in `#top`. This is for
+  `index.html`; articles follow `note_problems` in `tests/note_checks.py`.
 - Works at 375 px width: nothing scrolls the page sideways. WCAG AA contrast,
   a visible `:focus-visible` ring, semantic HTML, real links and buttons.
 - Placeholders are always in square brackets, e.g. `[EMAIL]`.
@@ -74,7 +81,8 @@ The approver sends these to a human whatever the reviews say:
 - Any copy that names a client, an employer or the owner's industry, or that
   frames AI as replacing people.
 - Any number on the page that is not listed in the design doc's "Where the
-  numbers come from".
+  numbers come from". In the articles, numbers in the field notes design doc's
+  "Evidence from this repo" and "Outside sources" also count as listed.
 
 ## Tests and checks
 
@@ -84,5 +92,6 @@ no third-party requests, anchors and local links resolve, under 300 KB) and
 
 New tests go in new files, `tests/test_<section>.py`, using the helpers in
 `tests/helpers.py` (`visible_text`, `section_text`, `ids`, `links`, `count`,
-`css`, `css_vars`, `contrast`). Existing files in `tests/` and `checks/` are
+`css`, `css_vars`, `contrast`). Each article's test file also asserts that
+`note_problems("<page>.html")` from `tests/note_checks.py` returns an empty list. Existing files in `tests/` and `checks/` are
 protected paths.
