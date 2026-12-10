@@ -144,7 +144,7 @@ Governance first, since its mock exists; it also adds the shared styles. Then To
 ## Open, for the owner
 
 1. **Publishing the API-price estimates: decided 2026-12-10, yes.** This replaces the 2026-12-09 design doc's line that API-equivalent cost isn't published.
-2. **Three claims already on the home page (settle before Governance goes live).** "About 60% of changes sent back by reviewers" counts jobs that needed two or more rounds. "About 80% merged on the line's own approval, the rest signed off by a person" counts the approver's final verdict. Counted that way, this repo would show 10 of 12 and 9 of 12. The records show 8 of 12 sent back by a reviewer, and only 4 of 12 merged with no person involved. The older figures may be too high in the same way; the private job records would settle it. "The pattern beyond code" also says "Nothing ships without a human decision", which 4 of these 12 changes contradict.
+2. **Three claims on the home page: settled 2026-12-10.** The share sent back by reviewers, the share merged without a person, and "Nothing ships without a human decision" didn't match the job records. They were recounted and corrected in pull request 35, which should be merged before Governance goes live.
 3. **The README says specs and reviews are in this repo (doesn't block the articles).** They are in `factory/jobs/`, which git ignores. Either publish those records or change the sentence. Until then, readers can check the pull requests but not the reviewer counts or costs.
 
 ## Left to the builder

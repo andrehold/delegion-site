@@ -264,4 +264,4 @@ def test_links(self):
 
 ## Not in this plan
 
-The spec's two remaining open points need the owner: the three home-page claims, best settled before Governance goes live, and the README sentence about specs and reviews.
+One of the spec's open points still needs the owner: the README sentence about specs and reviews. The home-page claims are corrected in pull request 35, to be merged before Governance goes live.
