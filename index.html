@@ -143,69 +143,66 @@
 <div class="receipts-wrap">
 <p class="rc-head">You pay for what a change needs.</p>
 <p class="rc-sub">Each request leaves an itemised receipt: which agents worked on it, on which model, for how many rounds. Open one to see the three questions that priced it.</p>
+<div class="rc-switch" hidden><button type="button" aria-pressed="false">#14 Footer typo</button><button type="button" aria-pressed="false">#17 Status panel</button><button type="button" aria-pressed="false">#18 Track record</button></div>
 <div class="receipts">
-<article class="receipt">
-<p class="rc-top"><span class="num">#14</span> <span class="rc-name">Fix a typo in the footer</span> <span class="rc-risk rc-low">low</span></p>
+<article class="receipt" data-risk="low" data-ui="1" data-sec="0" data-rounds="1">
+<p class="rc-top"><span class="num">#14</span> <span class="rc-risk rc-low">low</span> <span class="rc-name">Fix a typo in the footer</span></p>
 <ul class="rc-lines">
-<li><span>Intake</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×1</span></li>
-<li><span>Spec</span> <span class="chip chip-sonnet">Sonnet</span> <span class="mono">×1</span></li>
-<li><span>Build</span> <span class="chip chip-sonnet">Sonnet</span> <span class="mono">×1</span></li>
-<li><span>Code review</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×1</span></li>
-<li><span>UI review</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×1</span></li>
-<li><span>Security review</span> <span class="rc-faint">not needed</span></li>
-<li><span>Approval</span> <span class="chip chip-opus">Opus</span> <span class="mono">×1</span></li>
+<li data-c="Haiku"><span>Intake</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×1</span><span class="rc-share"><i style="width:14%"></i></span></li>
+<li data-c="Sonnet"><span>Spec</span> <span class="chip chip-sonnet">Sonnet</span> <span class="mono">×1</span><span class="rc-share"><i style="width:11%"></i></span></li>
+<li data-r="1" data-c="Sonnet"><span>Build</span> <span class="chip chip-sonnet">Sonnet</span> <span class="mono">×1</span><span class="rc-share"><i style="width:26%"></i></span></li>
+<li data-r="1" data-c="Haiku"><span>Code review</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×1</span><span class="rc-share"><i style="width:12%"></i></span></li>
+<li data-r="1" data-o="ui" data-c="Haiku"><span>UI review</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×1</span><span class="rc-share"><i style="width:13%"></i></span></li>
+<li data-r="1" data-o="sec" data-c="Haiku"><span>Security review</span> <span class="rc-faint">not needed</span><span class="rc-share rc-off" aria-hidden="true"></span></li>
+<li data-c="Opus"><span>Approval</span> <span class="chip chip-opus">Opus</span> <span class="mono">×1</span><span class="rc-share"><i style="width:24%"></i></span></li>
 </ul>
-<p class="rc-total"><span>Total · 1 round</span><strong>About $0.30</strong></p>
-<details class="rc-why"><summary><span class="rc-cue" aria-hidden="true"></span>How was this priced?</summary>
-<ol>
-<li><strong>How much could go wrong?</strong> Low: a wording or style tweak inside one section.</li>
-<li><strong>What does it touch?</strong> What people see (adds the UI reviewer). Each area it touches adds its own reviewer. Nothing else does.</li>
-<li><strong>How many tries did it need?</strong> 1 of 4 rounds <span class="rc-bar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span> Every round repeats build and review. At the limit, a person decides.</li>
-</ol>
-</details>
+<p class="rc-total"><span>Total · 1 round</span><span class="rc-sum"><strong>~520k tokens</strong> <span class="rc-cost">~$0.30</span></span></p>
+<button type="button" class="rc-open" aria-expanded="false" aria-controls="calc" hidden>How was this priced?</button>
 </article>
-<article class="receipt">
-<p class="rc-top"><span class="num">#17</span> <span class="rc-name">Live status panel</span> <span class="rc-risk rc-medium">medium</span></p>
+<article class="receipt" data-risk="medium" data-ui="1" data-sec="0" data-rounds="3">
+<p class="rc-top"><span class="num">#17</span> <span class="rc-risk rc-medium">medium</span> <span class="rc-name">Live status panel</span></p>
 <ul class="rc-lines">
-<li><span>Intake</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×1</span></li>
-<li><span>Spec</span> <span class="chip chip-sonnet">Sonnet</span> <span class="mono">×1</span></li>
-<li><span>Build</span> <span class="chip chip-sonnet">Sonnet</span> <span class="mono">×3</span></li>
-<li><span>Code review</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×3</span></li>
-<li><span>UI review</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×3</span></li>
-<li><span>Security review</span> <span class="rc-faint">not needed</span></li>
-<li><span>Approval</span> <span class="chip chip-opus">Opus</span> <span class="mono">×1</span></li>
+<li data-c="Haiku"><span>Intake</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×1</span><span class="rc-share"><i style="width:7%"></i></span></li>
+<li data-c="Sonnet"><span>Spec</span> <span class="chip chip-sonnet">Sonnet</span> <span class="mono">×1</span><span class="rc-share"><i style="width:5%"></i></span></li>
+<li data-r="1" data-c="Sonnet"><span>Build</span> <span class="chip chip-sonnet">Sonnet</span> <span class="mono">×3</span><span class="rc-share"><i style="width:39%"></i></span></li>
+<li data-r="1" data-c="Haiku"><span>Code review</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×3</span><span class="rc-share"><i style="width:17%"></i></span></li>
+<li data-r="1" data-o="ui" data-c="Haiku"><span>UI review</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×3</span><span class="rc-share"><i style="width:20%"></i></span></li>
+<li data-r="1" data-o="sec" data-c="Haiku"><span>Security review</span> <span class="rc-faint">not needed</span><span class="rc-share rc-off" aria-hidden="true"></span></li>
+<li data-c="Opus"><span>Approval</span> <span class="chip chip-opus">Opus</span> <span class="mono">×1</span><span class="rc-share"><i style="width:12%"></i></span></li>
 </ul>
-<p class="rc-total"><span>Total · 3 rounds</span><strong>About $0.90</strong></p>
-<details class="rc-why"><summary><span class="rc-cue" aria-hidden="true"></span>How was this priced?</summary>
-<ol>
-<li><strong>How much could go wrong?</strong> Medium: a new section, or a change to navigation or the page frame.</li>
-<li><strong>What does it touch?</strong> What people see (adds the UI reviewer). Each area it touches adds its own reviewer. Nothing else does.</li>
-<li><strong>How many tries did it need?</strong> 3 of 4 rounds <span class="rc-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span> Every round repeats build and review. At the limit, a person decides.</li>
-</ol>
-</details>
+<p class="rc-total"><span>Total · 3 rounds</span><span class="rc-sum"><strong>~1.1M tokens</strong> <span class="rc-cost">~$0.70</span></span></p>
+<button type="button" class="rc-open" aria-expanded="false" aria-controls="calc" hidden>How was this priced?</button>
 </article>
-<article class="receipt">
-<p class="rc-top"><span class="num">#18</span> <span class="rc-name">Update the track record numbers</span> <span class="rc-risk rc-high">high</span></p>
+<article class="receipt" data-risk="high" data-ui="1" data-sec="1" data-rounds="2">
+<p class="rc-top"><span class="num">#18</span> <span class="rc-risk rc-high">high</span> <span class="rc-name">Update the track record numbers</span></p>
 <ul class="rc-lines">
-<li><span>Intake</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×1</span></li>
-<li><span>Spec</span> <span class="chip chip-sonnet">Sonnet</span> <span class="mono">×1</span></li>
-<li><span>Build</span> <span class="chip chip-sonnet">Sonnet</span> <span class="mono">×2</span></li>
-<li><span>Code review</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×2</span></li>
-<li><span>UI review</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×2</span></li>
-<li><span>Security review</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×2</span></li>
-<li><span>Approval</span> <span class="chip chip-opus">Opus</span> <span class="mono">×1</span></li>
+<li data-c="Haiku"><span>Intake</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×1</span><span class="rc-share"><i style="width:8%"></i></span></li>
+<li data-c="Sonnet"><span>Spec</span> <span class="chip chip-sonnet">Sonnet</span> <span class="mono">×1</span><span class="rc-share"><i style="width:6%"></i></span></li>
+<li data-r="1" data-c="Sonnet"><span>Build</span> <span class="chip chip-sonnet">Sonnet</span> <span class="mono">×2</span><span class="rc-share"><i style="width:29%"></i></span></li>
+<li data-r="1" data-c="Haiku"><span>Code review</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×2</span><span class="rc-share"><i style="width:13%"></i></span></li>
+<li data-r="1" data-o="ui" data-c="Haiku"><span>UI review</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×2</span><span class="rc-share"><i style="width:15%"></i></span></li>
+<li data-r="1" data-o="sec" data-c="Haiku"><span>Security review</span> <span class="chip chip-haiku">Haiku</span> <span class="mono">×2</span><span class="rc-share"><i style="width:15%"></i></span></li>
+<li data-c="Opus"><span>Approval</span> <span class="chip chip-opus">Opus</span> <span class="mono">×1</span><span class="rc-share"><i style="width:14%"></i></span></li>
 </ul>
-<p class="rc-total"><span>Total · 2 rounds</span><strong>About $0.50</strong></p>
-<details class="rc-why"><summary><span class="rc-cue" aria-hidden="true"></span>How was this priced?</summary>
-<ol>
-<li><strong>How much could go wrong?</strong> High: legal pages, claims or numbers.</li>
-<li><strong>What does it touch?</strong> What people see (adds the UI reviewer); Outside content (adds the security reviewer). Each area it touches adds its own reviewer. Nothing else does.</li>
-<li><strong>How many tries did it need?</strong> 2 of 4 rounds <span class="rc-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span> Every round repeats build and review. At the limit, a person decides.</li>
-</ol>
-</details>
+<p class="rc-total"><span>Total · 2 rounds</span><span class="rc-sum"><strong>~930k tokens</strong> <span class="rc-cost">~$0.50</span></span></p>
+<button type="button" class="rc-open" aria-expanded="false" aria-controls="calc" hidden>How was this priced?</button>
 </article>
 </div>
-<p class="board-caption">sample data</p>
+<div id="calc" class="calc" hidden>
+<div class="calc-q" role="group" aria-labelledby="q1"><p id="q1" class="calc-h">How much could go wrong?</p>
+<div class="calc-row"><button type="button" data-risk="low" aria-pressed="false">Low</button><button type="button" data-risk="medium" aria-pressed="false">Medium</button><button type="button" data-risk="high" aria-pressed="false">High</button></div>
+<p id="calc-note" class="calc-note"></p>
+<p class="calc-note">Same team, same price. Risk decides how hard the approver looks.</p></div>
+<div class="calc-q" role="group" aria-labelledby="q2"><p id="q2" class="calc-h">What does it touch?</p>
+<div class="calc-row"><button type="button" data-tog="ui" aria-pressed="false">What people see</button><button type="button" data-tog="sec" aria-pressed="false">Outside content</button></div></div>
+<div class="calc-q" role="group" aria-labelledby="q3"><p id="q3" class="calc-h">How many tries did it need?</p>
+<div class="calc-row"><button type="button" id="calc-less" aria-label="Fewer rounds">-</button><span id="calc-rounds" class="mono"></span><button type="button" id="calc-more" aria-label="More rounds">+</button></div>
+<span class="rc-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<p id="calc-limit" class="calc-note" hidden>At the limit, a person decides.</p>
+<p id="calc-live" class="mono" role="status" aria-live="polite"></p>
+<button type="button" id="calc-reset">Reset</button></div>
+</div>
+<p class="board-caption rc-caption">Example changes. Estimates from 12 real changes to this site, at API prices. Tokens include context that is read again. "Under $1 per shipped change" above is subscription cost divided by changes, a different basis from these API-price estimates.</p>
 </div>
 </div>
 </section>
@@ -241,5 +238,63 @@
 <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
 <p>© 2026 André Holdschick</p>
 </footer>
+<script>
+(function () {
+  var wrap = document.querySelector(".receipts-wrap"), calc = document.getElementById("calc");
+  var arts = [].slice.call(wrap.querySelectorAll(".receipt")), sw = [].slice.call(wrap.querySelectorAll(".rc-switch button"));
+  var T = { "Intake": 75, "Spec": 55, "Build": 135, "Code review": 60, "UI review": 70, "Security review": 70, "Approval": 125 };
+  var NOTE = { low: "A wording or style tweak inside one section.", medium: "A new section, or a change to navigation or the page frame.", high: "Legal pages, claims or numbers." };
+  var st = arts.map(function (a) { var d = a.dataset; return { risk: d.risk, ui: d.ui === "1", sec: d.sec === "1", rounds: +d.rounds }; });
+  var orig = JSON.parse(JSON.stringify(st)), cur = 0, open = false;
+  function tokens(t) { return t < 995 ? "~" + Math.round(t / 10) * 10 + "k tokens" : "~" + (Math.round(t / 100) / 10) + "M tokens"; }
+  function render(i) {
+    var s = st[i], a = arts[i], rows = [].slice.call(a.querySelectorAll(".rc-lines li")), tot = 0, v = [];
+    rows.forEach(function (li) {
+      var d = li.dataset, on = !d.o || s[d.o], n = d.r ? s.rounds : 1, t = on ? T[li.firstChild.textContent] * n : 0;
+      v.push([li, on, n, t]); tot += t;
+    });
+    v.forEach(function (x) {
+      var li = x[0], c = li.dataset.c, name = "<span>" + li.firstChild.textContent + "</span> ";
+      li.innerHTML = name + (x[1] ? '<span class="chip chip-' + c.toLowerCase() + '">' + c + '</span> <span class="mono">×' + x[2] + '</span><span class="rc-share"><i style="width:' + Math.round(x[3] / tot * 100) + '%"></i></span>' : '<span class="rc-faint">not needed</span><span class="rc-share rc-off" aria-hidden="true"></span>');
+    });
+    var cost = (0.1 + 0.2 * s.rounds).toFixed(2), r = a.querySelector(".rc-risk");
+    r.className = "rc-risk rc-" + s.risk; r.textContent = s.risk;
+    a.querySelector(".rc-total span").textContent = "Total · " + s.rounds + (s.rounds === 1 ? " round" : " rounds");
+    a.querySelector(".rc-total strong").textContent = tokens(tot);
+    a.querySelector(".rc-cost").textContent = "~$" + cost;
+    return a.querySelector(".num").textContent + ": " + tokens(tot) + ", ~$" + cost;
+  }
+  function sync(msg) {
+    var s = st[cur];
+    arts.forEach(function (a, i) { a.classList.toggle("sel", i === cur); a.querySelector(".rc-open").setAttribute("aria-expanded", String(open && i === cur)); });
+    sw.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === cur)); });
+    calc.hidden = !open;
+    [].forEach.call(calc.querySelectorAll("[data-risk]"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.risk === s.risk)); });
+    [].forEach.call(calc.querySelectorAll("[data-tog]"), function (b) { b.setAttribute("aria-pressed", String(s[b.dataset.tog])); });
+    document.getElementById("calc-note").textContent = NOTE[s.risk];
+    document.getElementById("calc-rounds").textContent = s.rounds + " of 4 rounds";
+    // aria-disabled, not disabled: keeps keyboard focus on the button
+    document.getElementById("calc-less").setAttribute("aria-disabled", String(s.rounds <= 1));
+    document.getElementById("calc-more").setAttribute("aria-disabled", String(s.rounds >= 4));
+    document.getElementById("calc-limit").hidden = s.rounds < 4;
+    [].forEach.call(calc.querySelectorAll(".rc-bar i"), function (b, k) { b.className = k < s.rounds ? "on" : ""; });
+    if (msg) document.getElementById("calc-live").textContent = msg;
+  }
+  function change(f) { f(st[cur]); sync(render(cur)); }
+  wrap.classList.add("js");
+  arts.forEach(function (a, i) {
+    var b = a.querySelector(".rc-open"); b.hidden = false;
+    b.addEventListener("click", function () { open = !(open && cur === i); cur = i; sync(open ? render(i) : ""); });
+  });
+  sw.forEach(function (b, i) { b.addEventListener("click", function () { cur = i; open = false; sync(); }); });
+  [].forEach.call(calc.querySelectorAll("[data-risk]"), function (b) { b.addEventListener("click", function () { change(function (s) { s.risk = b.dataset.risk; }); }); });
+  [].forEach.call(calc.querySelectorAll("[data-tog]"), function (b) { b.addEventListener("click", function () { change(function (s) { s[b.dataset.tog] = !s[b.dataset.tog]; }); }); });
+  document.getElementById("calc-less").addEventListener("click", function () { if (st[cur].rounds > 1) change(function (s) { s.rounds--; }); });
+  document.getElementById("calc-more").addEventListener("click", function () { if (st[cur].rounds < 4) change(function (s) { s.rounds++; }); });
+  document.getElementById("calc-reset").addEventListener("click", function () { st[cur] = Object.assign({}, orig[cur]); sync(render(cur)); });
+  wrap.querySelector(".rc-switch").hidden = false;
+  sync();
+})();
+</script>
 </body>
 </html>
