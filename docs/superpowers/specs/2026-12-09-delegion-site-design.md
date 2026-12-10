@@ -123,7 +123,7 @@ Nav: logo · How it works · Downside protection · The return · About · **Get
 - An email (mailto) link and a LinkedIn link, shown as `[EMAIL]` and `[LINKEDIN URL]` placeholders until the owner supplies them. No form, so no form data to declare.
 
 ### Footer
-- "This page was built by Delegion: [N] issues, [N] minutes, merged by the line." The numbers are filled in by hand after the last issue merges, from the site repo's own `factory/jobs/`.
+- "This page was built by Delegion: 14 issues, 335 minutes, with a person on the hard calls." The numbers are counted by hand from the site repo's own `factory/jobs/`.
 - Links to Impressum and Datenschutz; © 2026.
 
 ### Legal pages
