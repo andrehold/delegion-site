@@ -162,7 +162,7 @@ The issue breakdown is the implementation plan, the next step after this doc is 
 
 ## Decided by the owner (2026-12-09)
 
-- The repo is **public**, so anyone can check the issues, specs, reviews and merged PRs behind the site.
+- The repo is **public**, so anyone can check the issues, design docs and merged PRs behind the site.
 - The site shows the **full name**, André Holdschick.
 - Contact is **email and LinkedIn**; no form.
 - The legal pages are built with **placeholders**; the owner supplies the text before launch.
