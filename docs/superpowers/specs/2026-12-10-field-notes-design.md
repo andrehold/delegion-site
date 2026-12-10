@@ -145,7 +145,7 @@ Governance first, since its mock exists; it also adds the shared styles. Then To
 
 1. **Publishing the API-price estimates: decided 2026-12-10, yes.** This replaces the 2026-12-09 design doc's line that API-equivalent cost isn't published.
 2. **Three claims on the home page: settled 2026-12-10.** The share sent back by reviewers, the share merged without a person, and "Nothing ships without a human decision" didn't match the job records. They were recounted and corrected in pull request 35, which should be merged before Governance goes live.
-3. **The README says specs and reviews are in this repo (doesn't block the articles).** They are in `factory/jobs/`, which git ignores. Either publish those records or change the sentence. Until then, readers can check the pull requests but not the reviewer counts or costs.
+3. **The README sentence about specs and reviews: settled 2026-12-10.** Pull request 35 changes it to "the issues, design docs and merged pull requests are all here". The job records stay private, so readers can check the pull requests but not the reviewer counts or costs.
 
 ## Left to the builder
 

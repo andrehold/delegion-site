@@ -264,4 +264,4 @@ def test_links(self):
 
 ## Not in this plan
 
-One of the spec's open points still needs the owner: the README sentence about specs and reviews. The home-page claims are corrected in pull request 35, to be merged before Governance goes live.
+The home-page claims and the README sentence are corrected in pull request 35, to be merged before Governance goes live. Nothing else in the spec is open.
