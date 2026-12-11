@@ -156,6 +156,8 @@ section#how.row { padding-top: 4.5rem; }
 #contact h2 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.035em; line-height: 1.05; }
 .board-frame { margin-top: 2rem; background: var(--p-ground); border: 1px solid rgba(91,140,255,.35); border-radius: 14px; box-shadow: 0 40px 120px -40px rgba(91,140,255,.45); padding: 1.5rem 2rem; }
 .board-scroll { overflow-x: auto; scrollbar-width: none; }
+.board-scroll:focus-visible { outline: none; } /* the mask would hide it; the frame shows the ring */
+.board-frame:has(.board-scroll:focus-visible) { outline: 2px solid var(--brand); outline-offset: 2px; }
 .board-scroll::-webkit-scrollbar { display: none; }
 .board-frame.more .board-scroll { -webkit-mask-image: url(board-fade.svg); mask-image: url(board-fade.svg); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
 .board-nav { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .75rem; }
