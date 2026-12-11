@@ -68,6 +68,7 @@
 <p class="lead">A request goes in. One reviewed change comes out.</p>
 <p>A line of agents passes it along: intake, spec, build, checks, review and approval.</p>
 </div>
+<div class="board-frame">
 <div class="board-scroll" tabindex="0" role="region" aria-label="Sample board, scrolls sideways">
 <div class="board">
 <div class="col"><h3>Intake</h3>
@@ -97,6 +98,8 @@
 </div>
 <div class="card runner" aria-hidden="true"><p class="title"><span class="num">#21</span> Add dark mode</p><p class="meta runner-meta"><span class="m-new">new</span><span class="m-spec">drafting</span><span class="m-build">tests running</span><span class="m-rework">needs rework <b class="runner-flag">changes</b></span><span class="m-ok">review ok</span><span class="m-done">merged · 18 min</span></p></div>
 </div>
+</div>
+<div class="board-nav" hidden><button type="button" class="board-prev" aria-label="Previous stages" hidden>&lsaquo;</button><button type="button" class="board-next" aria-label="Next stages" hidden>&rsaquo;</button></div>
 <p class="board-hint">Swipe to see all stages</p>
 <p class="board-caption">sample data</p>
 </section>
@@ -295,6 +298,23 @@
   document.getElementById("calc-reset").addEventListener("click", function () { st[cur] = Object.assign({}, orig[cur]); sync(render(cur)); });
   wrap.querySelector(".rc-switch").hidden = false;
   sync();
+})();
+(function () {
+  var frame = document.querySelector(".board-frame"), sc = frame.querySelector(".board-scroll"), cols = sc.querySelectorAll(".col"),
+    nav = document.querySelector(".board-nav"), prev = document.querySelector(".board-prev"), next = document.querySelector(".board-next");
+  function upd() {
+    nav.hidden = sc.scrollWidth <= sc.clientWidth + 1; // nothing to scroll on wide screens
+    prev.disabled = sc.scrollLeft <= 1;
+    next.disabled = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 1;
+    frame.classList.toggle("more", !next.disabled);
+  }
+  function go(d) { sc.scrollBy({ left: d * 2 * (cols[1].offsetLeft - cols[0].offsetLeft), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+  prev.addEventListener("click", function () { go(-1); });
+  next.addEventListener("click", function () { go(1); });
+  sc.addEventListener("scroll", upd);
+  window.addEventListener("resize", upd);
+  prev.hidden = next.hidden = false;
+  upd();
 })();
 </script>
 </body>
