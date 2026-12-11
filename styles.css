@@ -157,8 +157,9 @@ section#how.row { padding-top: 4.5rem; }
 .board-frame { margin-top: 2rem; background: var(--p-ground); border: 1px solid rgba(91,140,255,.35); border-radius: 14px; box-shadow: 0 40px 120px -40px rgba(91,140,255,.45); padding: 1.5rem 2rem; }
 .board-scroll { overflow-x: auto; scrollbar-width: none; }
 .board-scroll::-webkit-scrollbar { display: none; }
-.board-frame.more .board-scroll { -webkit-mask-image: url(board-fade.svg); mask-image: url(board-fade.svg); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
-.board-nav { display: flex; justify-content: flex-end; gap: .5rem; }
+.board-frame.more .board-scroll { -webkit-mask-image: url(board-fade.svg); mask-image: url(board-fade.svg); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.board-nav { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .75rem; }
+.board-nav[hidden] { display: none; }
 .board-nav button { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--ink); font: 1.5rem/1 var(--sans); cursor: pointer; }
 .board-nav button[hidden] { display: none; }
 .board-nav button[disabled] { opacity: .4; cursor: default; }

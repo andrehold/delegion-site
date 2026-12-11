@@ -99,7 +99,7 @@
 <div class="card runner" aria-hidden="true"><p class="title"><span class="num">#21</span> Add dark mode</p><p class="meta runner-meta"><span class="m-new">new</span><span class="m-spec">drafting</span><span class="m-build">tests running</span><span class="m-rework">needs rework <b class="runner-flag">changes</b></span><span class="m-ok">review ok</span><span class="m-done">merged · 18 min</span></p></div>
 </div>
 </div>
-<div class="board-nav"><button type="button" class="board-prev" aria-label="Previous stages" hidden>&lsaquo;</button><button type="button" class="board-next" aria-label="Next stages" hidden>&rsaquo;</button></div>
+<div class="board-nav" hidden><button type="button" class="board-prev" aria-label="Previous stages" hidden>&lsaquo;</button><button type="button" class="board-next" aria-label="Next stages" hidden>&rsaquo;</button></div>
 <p class="board-hint">Swipe to see all stages</p>
 <p class="board-caption">sample data</p>
 </section>
@@ -301,8 +301,9 @@
 })();
 (function () {
   var frame = document.querySelector(".board-frame"), sc = frame.querySelector(".board-scroll"), cols = sc.querySelectorAll(".col"),
-    prev = document.querySelector(".board-prev"), next = document.querySelector(".board-next");
+    nav = document.querySelector(".board-nav"), prev = document.querySelector(".board-prev"), next = document.querySelector(".board-next");
   function upd() {
+    nav.hidden = sc.scrollWidth <= sc.clientWidth + 1; // nothing to scroll on wide screens
     prev.disabled = sc.scrollLeft <= 1;
     next.disabled = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 1;
     frame.classList.toggle("more", !next.disabled);

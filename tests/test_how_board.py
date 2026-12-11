@@ -24,8 +24,10 @@ class HowBoard(unittest.TestCase):
         self.assertTrue((ROOT / "board-fade.svg").exists())
 
     def test_reduced_motion(self):
-        self.assertIn("prefers-reduced-motion", css())
-        self.assertIn("prefers-reduced-motion", self.html.split("<script>")[-1])
+        js = self.html.split("<script>")[-1]
+        self.assertIn('matchMedia("(prefers-reduced-motion: reduce)")', js)
+        self.assertIn("scrollLeft", js)
+        self.assertIn('classList.toggle("more"', js)
 
 
 if __name__ == "__main__":
