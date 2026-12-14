@@ -22,7 +22,7 @@ class CalculatorTests(unittest.TestCase):
             assert want[0] in body and want[1] in body
 
     def test_hidden_in_source(self):
-        assert HTML.count('class="rc-open" aria-expanded="false" aria-controls="calc" hidden>') == 3
+        assert HTML.count('class="rc-open" aria-expanded="false" aria-controls="calc" hidden>') == 1
         assert '<div id="calc" class="calc" hidden>' in HTML and '<div class="rc-switch" hidden>' in HTML
 
     def test_panel(self):

@@ -12,7 +12,8 @@ class ReceiptTests(unittest.TestCase):
                   "Total · 1 round", "Total · 3 rounds", "Total · 2 rounds", "Same team, same price."]:
             assert s in t, s
         assert t.count("not needed") == 2
-        assert t.count("How was this priced?") == 3
+        assert t.count("How were these priced?") == 1 and "How was this priced?" not in t
+        assert "Three questions priced each one." in t and "Try it with:" in t
 
     def test_markup(self):
         assert count("details") == 0 and count("summary") == 0
@@ -21,6 +22,10 @@ class ReceiptTests(unittest.TestCase):
         assert "src=" not in html[html.index("<script"):] and "<form" not in html
         assert not re.search(r"\son\w+=", html)
         assert html.count('class="dot"') == 5 and html.count('class="changes"') == 1
+        tags = re.findall(r'<button[^>]*class="rc-open"[^>]*>', html)
+        assert html.count('class="rc-open"') == 1 and len(tags) == 1
+        for a in ['aria-expanded="false"', 'aria-controls="calc"', " hidden"]:
+            assert a in tags[0], a
         t = section_text("return").lower()
         assert "http" not in t
         for w in ["replace a developer", "replace people", "fewer people"]:
