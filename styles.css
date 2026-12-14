@@ -69,7 +69,7 @@ section#how.row { padding-top: 4.5rem; }
 .body { flex: 999 1 35rem; min-width: 0; display: flex; flex-direction: column; gap: 1.5rem; }
 .body > p { margin: 0; max-width: 40rem; }
 .body > p.lead { max-width: none; color: var(--ink); font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-#how .board-frame { flex: 1 1 100%; margin-top: .5rem; }
+#how .board-frame { flex: 1 1 100%; min-width: 0; margin-top: .5rem; }
 #how .board-nav { flex: 1 1 100%; }
 #how .board-hint, #how .board-caption { flex: 1 1 100%; }
 .rules { list-style: none; margin: 1rem 0 0; padding: 0; }
