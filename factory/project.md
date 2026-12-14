@@ -26,6 +26,12 @@ with a strong visual in every part.
 Out of scope: a blog index or any other article, case-study pages, a German version, analytics, forms,
 JavaScript frameworks, deployment, and anything outside the design doc.
 
+## Changes
+
+Every change to this repo starts as a GitHub issue with the `factory` label and
+is built by the factory, not edited by hand. This holds for work asked for in a
+chat session too: open the issue first.
+
 ## Risk
 
 - **low**: copy or style tweaks inside one section.
