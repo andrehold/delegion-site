@@ -146,7 +146,7 @@
 <p class="asof">Track record as of 8 Dec 2026</p>
 <div class="receipts-wrap">
 <p class="rc-head">You pay for what a change needs.</p>
-<p class="rc-sub">Each request leaves an itemised receipt: which agents worked on it, on which model, for how many rounds. Open one to see the three questions that priced it.</p>
+<p class="rc-sub">Each request leaves an itemised receipt: which agents worked on it, on which model, for how many rounds. Three questions priced each one.</p>
 <div class="rc-switch" hidden><button type="button" aria-pressed="false">#14 Footer typo</button><button type="button" aria-pressed="false">#17 Status panel</button><button type="button" aria-pressed="false">#18 Track record</button></div>
 <div class="receipts">
 <article class="receipt" data-risk="low" data-ui="1" data-sec="0" data-rounds="1">
@@ -161,7 +161,6 @@
 <li data-c="Opus"><span>Approval</span> <span class="chip chip-opus">Opus</span> <span class="mono">×1</span><span class="rc-share"><i style="width:24%"></i></span></li>
 </ul>
 <p class="rc-total"><span>Total · 1 round</span><span class="rc-sum"><strong>~520k tokens</strong> <span class="rc-cost">~$0.30</span></span></p>
-<button type="button" class="rc-open" aria-expanded="false" aria-controls="calc" hidden>How was this priced?</button>
 </article>
 <article class="receipt" data-risk="medium" data-ui="1" data-sec="0" data-rounds="3">
 <p class="rc-top"><span class="num">#17</span> <span class="rc-risk rc-medium">medium</span> <span class="rc-name">Live status panel</span></p>
@@ -175,7 +174,6 @@
 <li data-c="Opus"><span>Approval</span> <span class="chip chip-opus">Opus</span> <span class="mono">×1</span><span class="rc-share"><i style="width:12%"></i></span></li>
 </ul>
 <p class="rc-total"><span>Total · 3 rounds</span><span class="rc-sum"><strong>~1.1M tokens</strong> <span class="rc-cost">~$0.70</span></span></p>
-<button type="button" class="rc-open" aria-expanded="false" aria-controls="calc" hidden>How was this priced?</button>
 </article>
 <article class="receipt" data-risk="high" data-ui="1" data-sec="1" data-rounds="2">
 <p class="rc-top"><span class="num">#18</span> <span class="rc-risk rc-high">high</span> <span class="rc-name">Update the track record numbers</span></p>
@@ -189,10 +187,12 @@
 <li data-c="Opus"><span>Approval</span> <span class="chip chip-opus">Opus</span> <span class="mono">×1</span><span class="rc-share"><i style="width:14%"></i></span></li>
 </ul>
 <p class="rc-total"><span>Total · 2 rounds</span><span class="rc-sum"><strong>~930k tokens</strong> <span class="rc-cost">~$0.50</span></span></p>
-<button type="button" class="rc-open" aria-expanded="false" aria-controls="calc" hidden>How was this priced?</button>
 </article>
 </div>
+<button type="button" class="rc-open" aria-expanded="false" aria-controls="calc" hidden>How were these priced?</button>
 <div id="calc" class="calc" hidden>
+<div class="calc-pick" role="group" aria-labelledby="q0"><p id="q0" class="calc-h">Try it with:</p>
+<div class="calc-row"><button type="button" aria-pressed="false">#14 Footer typo</button><button type="button" aria-pressed="false">#17 Status panel</button><button type="button" aria-pressed="false">#18 Track record</button></div></div>
 <div class="calc-q" role="group" aria-labelledby="q1"><p id="q1" class="calc-h">How much could go wrong?</p>
 <div class="calc-row"><button type="button" data-risk="low" aria-pressed="false">Low</button><button type="button" data-risk="medium" aria-pressed="false">Medium</button><button type="button" data-risk="high" aria-pressed="false">High</button></div>
 <p id="calc-note" class="calc-note"></p>
@@ -246,6 +246,7 @@
 (function () {
   var wrap = document.querySelector(".receipts-wrap"), calc = document.getElementById("calc");
   var arts = [].slice.call(wrap.querySelectorAll(".receipt")), sw = [].slice.call(wrap.querySelectorAll(".rc-switch button"));
+  var pick = [].slice.call(calc.querySelectorAll(".calc-pick button")), more = wrap.querySelector(".rc-open");
   var T = { "Intake": 75, "Spec": 55, "Build": 135, "Code review": 60, "UI review": 70, "Security review": 70, "Approval": 125 };
   var NOTE = { low: "A wording or style tweak inside one section.", medium: "A new section, or a change to navigation or the page frame.", high: "Legal pages, claims or numbers." };
   var st = arts.map(function (a) { var d = a.dataset; return { risk: d.risk, ui: d.ui === "1", sec: d.sec === "1", rounds: +d.rounds }; });
@@ -270,8 +271,9 @@
   }
   function sync(msg) {
     var s = st[cur];
-    arts.forEach(function (a, i) { a.classList.toggle("sel", i === cur); a.querySelector(".rc-open").setAttribute("aria-expanded", String(open && i === cur)); });
-    sw.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === cur)); });
+    arts.forEach(function (a, i) { a.classList.toggle("sel", i === cur); a.classList.toggle("on", open && i === cur); });
+    more.setAttribute("aria-expanded", String(open));
+    [sw, pick].forEach(function (g) { g.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === cur)); }); });
     calc.hidden = !open;
     [].forEach.call(calc.querySelectorAll("[data-risk]"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.risk === s.risk)); });
     [].forEach.call(calc.querySelectorAll("[data-tog]"), function (b) { b.setAttribute("aria-pressed", String(s[b.dataset.tog])); });
@@ -286,11 +288,9 @@
   }
   function change(f) { f(st[cur]); sync(render(cur)); }
   wrap.classList.add("js");
-  arts.forEach(function (a, i) {
-    var b = a.querySelector(".rc-open"); b.hidden = false;
-    b.addEventListener("click", function () { open = !(open && cur === i); cur = i; sync(open ? render(i) : ""); });
-  });
-  sw.forEach(function (b, i) { b.addEventListener("click", function () { cur = i; open = false; sync(); }); });
+  more.hidden = false;
+  more.addEventListener("click", function () { open = !open; sync(open ? render(cur) : ""); });
+  [sw, pick].forEach(function (g) { g.forEach(function (b, i) { b.addEventListener("click", function () { cur = i; sync(open ? render(i) : ""); }); }); });
   [].forEach.call(calc.querySelectorAll("[data-risk]"), function (b) { b.addEventListener("click", function () { change(function (s) { s.risk = b.dataset.risk; }); }); });
   [].forEach.call(calc.querySelectorAll("[data-tog]"), function (b) { b.addEventListener("click", function () { change(function (s) { s[b.dataset.tog] = !s[b.dataset.tog]; }); }); });
   document.getElementById("calc-less").addEventListener("click", function () { if (st[cur].rounds > 1) change(function (s) { s.rounds--; }); });

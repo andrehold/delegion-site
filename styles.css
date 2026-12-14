@@ -133,7 +133,10 @@ section#how.row { padding-top: 4.5rem; }
 .calc button[aria-pressed="true"], .rc-switch button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
 .calc button[aria-disabled="true"] { opacity: .6; cursor: default; }
 .calc button:focus-visible, .rc-switch button:focus-visible, .rc-open:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-.rc-open { align-self: flex-start; color: var(--brand); }
+.rc-open { color: var(--brand); }
+.rc-open:not([hidden]) { display: block; margin: 1rem auto 0; }
+.receipt.on { border-color: var(--brand); }
+.calc-pick { grid-column: 1 / -1; }
 .calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; margin-top: 1rem; padding: 1.25rem; border-radius: 14px; background: #0b1120; border: 1px solid var(--line); }
 .calc[hidden] { display: none; }
 .calc p { margin: 0 0 .5rem; }
@@ -264,7 +267,7 @@ section#top .log-label { color: var(--p-muted); margin-bottom: .5rem; }
   .runner { display: none; }
 }
 footer p:first-child { margin-right: auto; font-family: var(--mono); font-size: .75rem; }
-@media (max-width: 56rem) { .rc-switch:not([hidden]) { display: flex; } .js .receipt:not(.sel) { display: none; } }
+@media (max-width: 56rem) { .rc-switch:not([hidden]) { display: flex; } .js .receipt:not(.sel) { display: none; } .calc-pick { display: none; } }
 
 /* Impressum and Datenschutz */
 .legal { padding-top: 4rem; padding-bottom: 3rem; }
