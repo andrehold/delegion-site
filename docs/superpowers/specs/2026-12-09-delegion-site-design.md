@@ -123,7 +123,7 @@ Nav: logo · How it works · Downside protection · The return · About · **Get
 - An email (mailto) link and a LinkedIn link, shown as `[EMAIL]` and `[LINKEDIN URL]` placeholders until the owner supplies them. No form, so no form data to declare.
 
 ### Footer
-- "This page was built by Delegion: 14 issues, 335 minutes, with a person on the hard calls." The numbers are counted by hand from the site repo's own `factory/jobs/`.
+- "This page was built by Delegion: 20 issues, 21 million tokens, with a person on the hard calls." The count is merged jobs as of 2026-12-15; the tokens are summed from the factory agents' transcripts (all token types, including cache reads). Both per the owner's decision on issue #49.
 - Links to Impressum and Datenschutz; © 2026.
 
 ### Legal pages
@@ -151,6 +151,7 @@ This site's own job records, the 12 changes Delegion made on 9 Dec 2026 (pull re
 | Merged with no person involved | 4 of 12 |
 | Cost per change, API-price estimate | $0.28 to $1.05, median $0.57 |
 | Average cost by rounds needed (1 / 2 / 3 / 4) | $0.32 / $0.47 / $0.70 / $0.93 (2, 4, 4 and 2 changes) |
+- Footer: 20 merged jobs and about 21 million tokens. Source: owner decision on issue #49, figures as of 2026-12-15 (agent transcripts are not in the repo).
 
 Any number on the page that isn't in this list goes to a person.
 
