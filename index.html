@@ -25,6 +25,7 @@
 <p class="sub">Delegion is a line of eight AI agents that takes a request from an issue to reviewed, merged code. It stops and asks a person only when the call is theirs to make.</p>
 <p class="thesis">AI should make your team more capable, not bigger.</p>
 <div class="actions"><a class="button" href="#how">See it run</a><a href="#contact">Get in touch</a></div>
+<button type="button" class="pause" aria-pressed="false" hidden>Pause animation</button>
 <ul class="record">
 <li><strong>78</strong><span>changes shipped in six weeks</span></li>
 <li><strong>18 min</strong><span>typical time from issue to merged code</span></li>
@@ -315,6 +316,15 @@
   window.addEventListener("resize", upd);
   prev.hidden = next.hidden = false;
   upd();
+})();
+(function () {
+  var b = document.querySelector(".pause");
+  b.addEventListener("click", function () {
+    var on = document.querySelector("main").classList.toggle("paused");
+    b.setAttribute("aria-pressed", on);
+    b.textContent = on ? "Resume animation" : "Pause animation";
+  });
+  b.hidden = false;
 })();
 </script>
 </body>
